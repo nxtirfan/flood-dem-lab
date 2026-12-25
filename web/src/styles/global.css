@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  /* Calm Niigo plum light default + matte slate-plum dark mode (aligned with nxtirfan.tech) */
+  :root {
+    color-scheme: light dark;
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    --page: light-dark(#ffffff, #131217);
+    --surface: light-dark(#f8f7fb, #1a1820);
+    --mist: light-dark(#f3effa, #1f1b29);
+    --line: light-dark(#e6e2ee, #2c2836);
+    --line-strong: light-dark(#d3cbe0, #3e384c);
+    --ink: light-dark(#14111c, #eceaf2);
+    --secondary: light-dark(#4e475e, #b0a9bd);
+    --muted: light-dark(#6c647d, #8c849b);
+    --brand: light-dark(#6d3f85, #9a74b8);
+    --brand-hover: light-dark(#58316d, #b18fcf);
+    --brand-ink: light-dark(#64367c, #c6a8df);
+
+    /* Colorblind-safe muted chart series aligned to calm palette */
+    --dem-glo30: light-dark(#6d3f85, #c6a8df);
+    --dem-aw3d30: light-dark(#3b6b8f, #7db1d6);
+    --dem-srtm: light-dark(#8b6f5c, #c9ab94);
+    --baseline: light-dark(#7d768c, #8c849b);
+  }
+
+  /* Icon branching for theme toggle without JS class reliance */
+  .theme-icon-dark { display: none; }
+  .theme-icon-light { display: inline-flex; }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light {
+      display: none;
+    }
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark {
+      display: inline-flex;
+    }
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light {
+    display: none;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark {
+    display: inline-flex;
+  }
+
+  html {
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--page);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background-color: var(--brand);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.shell {
+  width: min(100% - 32px, 1180px);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    width: min(100% - 64px, 1180px);
+  }
+}
+
+.font-tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.display-h1 {
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 650;
+  line-height: 1.07;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+
+.section-h2 {
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.032em;
+}
+
+/* Single-row scrollable accessible tablist with shape underline (WCAG 1.4.1) */
+.tablist-scroller {
+  display: flex;
+  overflow-x: auto;
+  gap: 4px;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.tablist-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+}
+
+.tab-btn[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--brand);
+}
+
+/* Responsive table wrapper with sticky headers & keyboard scrollability */
+.table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 78vh);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--page);
+  container-type: inline-size;
+}
+
+.data-table {
+  width: 100%;
+  min-inline-size: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.data-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--surface);
+}
+
+.data-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  text-align: left;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+.data-table th.num,
+.data-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th:has(> button) {
+  padding: 0;
+}
+
+.data-table th > button {
+  display: flex;
+  width: 100%;
+  min-block-size: 38px;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.data-table th.num > button {
+  justify-content: flex-end;
+}
+
+.data-table th > button:hover {
+  color: var(--ink);
+  background-color: var(--mist);
+}
+
+.data-table th .sort-icon {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid currentColor;
+  opacity: 0.25;
+}
+
+.data-table th[aria-sort="ascending"] .sort-icon {
+  opacity: 1;
+  color: var(--brand-ink);
+  transform: rotate(0deg);
+}
+
+.data-table th[aria-sort="descending"] .sort-icon {
+  opacity: 1;
+  color: var(--brand-ink);
+  transform: rotate(180deg);
+}
+
+.data-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.data-table tbody tr:last-child td,
+.data-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--surface);
+}
+
+.data-table tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--page);
+  border-bottom: 1px solid var(--line);
+  padding: 9px 12px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:hover th[scope="row"] {
+  background-color: var(--surface);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Native brand-consistent selects */
+.filter-select {
+  height: 36px;
+  padding-inline: 10px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--page);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--page);
+}
+
+.card-muted {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--surface);
+}
