@@ -19,9 +19,17 @@ flood-dem-lab/
 ├── data/v29/          # Canonical params, SHA-256 manifest, and 12 verified result CSV/JSON files
 ├── assets/figures/    # Publication-ready PNG charts and coastal susceptibility maps
 ├── docs/SPEC.md       # Architecture plan for the web explorer and Python benchmark library
-├── src/               # Reusable spatial-CV & paired block bootstrap Python package (planned)
-├── tests/             # pytest verification suite (planned)
-└── web/               # Interactive research explorer (planned, target: flood.nxtirfan.tech)
+├── src/flood_dem_lab/ # Reusable manifest, quantile/buffered spatial CV, bootstrap & calibration package
+├── tests/             # 20 pytest checks covering unit logic, SHA-256 integrity & v29 regression guards
+├── .github/workflows/ # GitHub Actions CI running pytest on push/PR
+└── web/               # Interactive research explorer (Milestone 2, target: flood.nxtirfan.tech)
+```
+
+## Quick Start (Python)
+
+```bash
+pip install -e ".[dev]"
+pytest -v
 ```
 
 ## Related Baseline
