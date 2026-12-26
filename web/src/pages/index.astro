@@ -194,13 +194,13 @@ const maps = [
     <!-- Hero -->
     <section id="top" class="pb-10">
       <p class="text-xs font-medium text-[var(--brand-ink)]">
-        Semarang–Demak coastal area · Verified v29 benchmark
+        Semarang–Demak coastal area · Spatial-CV benchmark
       </p>
       <h1 class="display-h1 mt-3 max-w-4xl text-[var(--ink)]">
         DEM selection outweighs model tweaking in coastal flood susceptibility.
       </h1>
       <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--secondary)] sm:text-base">
-        Interactive explorer built directly from the SHA-256 verified <code class="font-mono text-[13px]">{manifestCount}</code>-file <code class="font-mono text-[13px]">v29</code> artifact bundle comparing <strong>SRTM</strong>, <strong>Copernicus DEM GLO-30</strong>, and <strong>ALOS AW3D30</strong> under spatial block cross-validation. Zero hardcoded metrics.
+        Interactive explorer built directly from the SHA-256 verified <code class="font-mono text-[13px]">{manifestCount}</code>-file experiment bundle comparing <strong>SRTM</strong>, <strong>Copernicus DEM GLO-30</strong>, and <strong>ALOS AW3D30</strong> under spatial block cross-validation. Zero hardcoded metrics.
       </p>
 
       <!-- Key Metrics Strip -->
@@ -232,7 +232,7 @@ const maps = [
 
     <!-- Single-row Accessible Tabbed Explorer -->
     <div class="tabs mt-2">
-      <div class="tablist-scroller" role="tablist" aria-label="v29 experiment views">
+      <div class="tablist-scroller" role="tablist" aria-label="Benchmark experiment views">
         <button type="button" role="tab" id="tab-overview" aria-selected="true" class="tab-btn">Overview</button>
         <button type="button" role="tab" id="tab-benchmark" aria-selected="false" class="tab-btn">8-Model Benchmark</button>
         <button type="button" role="tab" id="tab-tuning" aria-selected="false" class="tab-btn">RF Tuning (78)</button>
@@ -399,7 +399,7 @@ const maps = [
           <figure class="card overflow-hidden">
             <Image
               src={figBenchmark}
-              alt="Multi-model DEM benchmark figure generated from v29 experiment pipeline."
+              alt="Multi-model DEM benchmark figure generated from the experiment pipeline."
               class="block w-full bg-white"
               widths={[720, 1200]}
               sizes="(max-width: 1180px) 95vw, 1100px"
@@ -739,7 +739,7 @@ const maps = [
   <footer class="mt-10 border-t border-[var(--line)] bg-[var(--surface)]">
     <div class="shell flex flex-col gap-3 py-8 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
       <p>
-        Built directly from SHA-256 verified <code class="font-mono">v29</code> CSV/JSON outputs · M Irfan Al Hakim
+        Built directly from SHA-256 verified CSV/JSON experiment outputs · M Irfan Al Hakim
       </p>
       <div class="flex flex-wrap gap-5">
         <a href="https://github.com/nxtirfan/flood-dem-lab" target="_blank" rel="noopener" class="hover:text-[var(--ink)]">Repository ↗</a>
